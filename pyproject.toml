@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shindei-labgotory"
+version = "0.1.0"
+description = "Shindei labgotory — Shindei labgotory HPLC Digital Twin & Training Simulator"
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6>=6.7.0",
+    "pyqtgraph>=0.13.7",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+scientific = [
+    "scipy>=1.12.0",
+    "pybaselines>=1.1.0",
+    "molmass>=2024.5.10",
+    "pyMCR>=0.5.0",
+    "pyteomics>=4.6.0",
+    "lmfit>=1.2.0",
+]
+
+[project.gui-scripts]
+shindei-labgotory = "hplc_sim.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["hplc_sim*"]
+
